@@ -17,6 +17,8 @@ function loadScript(src) {
   return new Promise((resolve, reject) => {
     const script = document.createElement('script');
     script.src = src;
+    // Fetch together, but keep classic scripts' dependency order intact.
+    script.async = false;
     script.onload = resolve;
     script.onerror = () => reject(new Error(`Could not load ${src}`));
     document.body.appendChild(script);
@@ -28,7 +30,7 @@ export default function App() {
     let disposed = false;
     (async () => {
       try {
-        for (const src of scripts) await loadScript(src);
+        await Promise.all(scripts.map(loadScript));
       } catch (error) {
         const root = document.getElementById('root-error');
         if (root) {
