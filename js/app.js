@@ -302,6 +302,8 @@ const Theme = {
   get() { return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'; },
   set(t) {
     if (t === 'dark') document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme;
+    const browserTheme = document.querySelector('meta[name="theme-color"]');
+    if (browserTheme) browserTheme.content = t === 'dark' ? '#1a160d' : '#f3e5b5';
     try { localStorage.setItem('aalc_theme', t); } catch (e) { /* storage may be unavailable */ }
     const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t === 'dark' ? '#14110a' : '#fbfbf5';
     const b = document.getElementById('theme-btn'); if (b) { b.innerHTML = `<i data-lucide="${t === 'dark' ? 'sun' : 'moon'}"></i>`; b.title = t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'; UI.icons(); }
