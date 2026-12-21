@@ -10,7 +10,7 @@ const scripts = [
   './js/reports.js', './js/users.js', './js/dashboard.js', './js/live.js', './js/auth.js',
   './js/nav.js', './js/upgrade.js', './js/knowledge.js', './js/wa-suite.js',
   './js/tracker.js', './js/portal.js', './js/biz-report.js', './js/assistant.js',
-  './js/theme.js', './js/polish.js',
+  './js/theme.js', './js/polish.js', './js/bootstrap.js',
 ];
 
 function loadScript(src) {
@@ -29,9 +29,6 @@ export default function App() {
     (async () => {
       try {
         for (const src of scripts) await loadScript(src);
-        // The legacy bootstrap attaches its ready handlers to window. This
-        // synthetic event must reach that target or the entire UI stays hidden.
-        if (!disposed) window.dispatchEvent(new Event('DOMContentLoaded'));
       } catch (error) {
         const root = document.getElementById('root-error');
         if (root) {
