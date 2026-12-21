@@ -29,7 +29,9 @@ export default function App() {
     (async () => {
       try {
         for (const src of scripts) await loadScript(src);
-        if (!disposed) document.dispatchEvent(new Event('DOMContentLoaded'));
+        // The legacy bootstrap attaches its ready handlers to window. This
+        // synthetic event must reach that target or the entire UI stays hidden.
+        if (!disposed) window.dispatchEvent(new Event('DOMContentLoaded'));
       } catch (error) {
         const root = document.getElementById('root-error');
         if (root) {
